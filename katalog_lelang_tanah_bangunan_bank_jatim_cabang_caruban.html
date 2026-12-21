@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Lelang Tanah &amp; Bangunan - Bank Jatim Cabang Caruban</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            bjt: {
+              red: '#B91C1C',
+              dark: '#7F1D1D',
+              crimson: '#991B1B',
+              soft: '#FEF2F2',
+              gold: '#D97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #7F1D1D 0%, #B91C1C 55%, #991B1B 100%);
+    }
+    /* Pola gelombang halus & kontur pertanahan khas Bank Jatim Caruban */
+    .hero-wave-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none'%3E%3Cpath d='M0 0H360M0 180H360M0 0V360M180 0V360' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1' stroke-dasharray='5 5'/%3E%3Cpath d='M175 180H185M180 175V185' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1.2'/%3E%3Cpath d='M-45 68 C 45 18, 135 128, 225 72 C 292 32, 342 96, 405 68' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.4'/%3E%3Cpath d='M-45 116 C 50 64, 130 174, 230 118 C 298 80, 342 144, 405 116' stroke='%23ffffff' stroke-opacity='0.11' stroke-width='1.2'/%3E%3Cpath d='M-45 245 C 40 195, 140 302, 220 248 C 288 202, 338 274, 405 245' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.35'/%3E%3Cpath d='M62 144 C 96 116, 152 128, 162 164 C 172 200, 124 226, 86 210 C 48 194, 30 168, 62 144 Z' stroke='%23ffffff' stroke-opacity='0.16' stroke-width='1.35'/%3E%3Cpath d='M244 48 C 276 28, 326 40, 332 72 C 338 104, 300 126, 266 112 C 232 98, 216 68, 244 48 Z' stroke='%23ffffff' stroke-opacity='0.14' stroke-width='1.25'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 360px 360px;
+    }
+    .card-shadow {
+      box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+    }
+    .card-shadow:hover {
+      box-shadow: 0 20px 38px -8px rgba(185, 28, 28, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-red-700 selection:text-white">
+
+  <!-- =====================================================================
+       1. NAVBAR KORPORAT BANK JATIM CABANG CARUBAN
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-bjt-red flex items-center justify-center text-white shadow-md shadow-red-700/20 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 18h16M6 18V9m4 9V9m4 9V9m4 9V9M3 9l9-6 9 6" />
+          </svg>
+        </div>
+        <div>
+          <span class="block text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+            LELANG ASET <span class="text-bjt-red">BANK JATIM</span>
+          </span>
+          <span class="block text-xs font-medium text-slate-500 mt-1">Kantor Cabang Caruban • Kabupaten Madiun</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop (Tanpa tombol/link Portal lelang.go.id) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+        <a href="#katalog" class="hover:text-bjt-red transition">Katalog Aset</a>
+        <a href="#cara-lelang" class="hover:text-bjt-red transition">Cara Lelang</a>
+        <a href="#kontak-cabang" class="hover:text-bjt-red transition">Kontak Cabang</a>
+      </nav>
+
+      <!-- Tombol Menu Mobile -->
+      <button type="button" id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navigasi Dropdown Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-3 space-y-2 text-sm font-semibold text-slate-700">
+      <a href="#katalog" onclick="closeMobileMenu()" class="block py-2 hover:text-bjt-red">Katalog Aset</a>
+      <a href="#cara-lelang" onclick="closeMobileMenu()" class="block py-2 hover:text-bjt-red">Cara Lelang</a>
+      <a href="#kontak-cabang" onclick="closeMobileMenu()" class="block py-2 hover:text-bjt-red">Kontak Cabang</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION (2 KOLOM SEJAJAR: KIRI PENCARIAN, KANAN RINGKASAN)
+  ====================================================================== -->
+  <section class="hero-gradient text-white relative overflow-hidden">
+    <div class="hero-wave-pattern absolute inset-0 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Kolom Kiri (7 Kolom) -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-red-50">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Informasi Resmi Lelang Agunan • Bank Jatim Cabang Caruban
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.16] text-white">
+            Katalog Lelang Tanah &amp; Bangunan Bank Jatim Caruban
+          </h1>
+
+          <p class="text-sm sm:text-base text-red-100/95 max-w-2xl leading-relaxed">
+            Akses informasi resmi aset tanah dan bangunan berlegalitas jelas (SHM / SHGB) di wilayah Kabupaten Madiun. Pelaksanaan lelang dikoordinasikan melalui KPKNL Madiun pada portal <strong class="text-white font-bold">lelang.go.id.</strong>
+          </p>
+
+          <!-- Kolom Pencarian Putih Membulat -->
+          <div class="bg-white p-1.5 sm:p-2 rounded-2xl shadow-xl flex flex-col sm:flex-row gap-2 max-w-2xl">
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+              </svg>
+              <input
+                id="heroSearchInput"
+                type="text"
+                placeholder="Cari lokasi, jalan, nomor SHM, atau kode aset (misal: Wonoasri, Caruban, BJT-CRB-001)"
+                class="w-full pl-11 pr-4 py-3 text-sm text-slate-800 placeholder-slate-400 rounded-xl focus:outline-none"
+                onkeydown="if(event.key==='Enter') triggerHeroSearch()"
+              />
+            </div>
+            <button
+              type="button"
+              onclick="triggerHeroSearch()"
+              class="px-6 py-3 rounded-xl bg-bjt-red hover:bg-bjt-crimson text-white text-sm font-bold transition flex items-center justify-center gap-2 shrink-0"
+            >
+              <span>Cari Aset</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan (5 Kolom): Kartu Kaca RINGKASAN KATALOG -->
+        <div class="lg:col-span-5">
+          <div class="bg-red-950/35 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-red-100">RINGKASAN KATALOG</span>
+              <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold text-white">Kab. Madiun</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              <div class="bg-red-950/40 border border-white/15 rounded-xl p-4">
+                <p class="text-xs font-medium text-red-100/90">Total Objek Lelang</p>
+                <p id="statTotalAssets" class="text-2xl sm:text-3xl font-extrabold mt-1.5 text-white">23</p>
+              </div>
+              <div class="bg-red-950/40 border border-white/15 rounded-xl p-4">
+                <p class="text-xs font-medium text-red-100/90">Kecamatan Tercakup</p>
+                <p id="statTotalDistricts" class="text-2xl sm:text-3xl font-extrabold mt-1.5 text-white">9</p>
+              </div>
+            </div>
+
+            <ul class="space-y-2 pt-1 text-xs text-red-100/95">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-red-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Dokumen kepemilikan SHM &amp; SHGB terverifikasi</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-red-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Pendampingan survei langsung oleh petugas cabang</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. BAGIAN KATALOG ASET (#katalog)
+  ====================================================================== -->
+  <section id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Filter Bar Lengkap -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-8 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-center">
+        <!-- Input Pencarian Teks -->
+        <div class="lg:col-span-4 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="renderCatalog()"
+            placeholder="Cari jalan, desa, nomor SHM, kode aset..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-bjt-red"
+          />
+        </div>
+
+        <!-- Dropdown Kecamatan / Lokasi -->
+        <div class="lg:col-span-3">
+          <select id="districtFilter" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-bjt-red">
+            <option value="ALL">Semua Kecamatan / Lokasi</option>
+            <option value="Wonoasri">Wonoasri (Kab. Madiun)</option>
+            <option value="Madiun">Madiun (Kab. Madiun)</option>
+            <option value="Mejayan">Mejayan (Kab. Madiun)</option>
+            <option value="Gemarang">Gemarang (Kab. Madiun)</option>
+            <option value="Balerejo">Balerejo (Kab. Madiun)</option>
+            <option value="Kartoharjo">Kartoharjo (Kota Madiun)</option>
+            <option value="Saradan">Saradan (Kab. Madiun)</option>
+            <option value="Babadan">Babadan (Kab. Ponorogo)</option>
+            <option value="Banjarsari">Banjarsari (Kota Surakarta)</option>
+          </select>
+        </div>
+
+        <!-- Dropdown Rentang Harga -->
+        <div class="lg:col-span-3">
+          <select id="priceFilter" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-bjt-red">
+            <option value="ALL">Semua Rentang Harga</option>
+            <option value="UNDER_500">&le; Rp 500 Juta</option>
+            <option value="500_1000">Rp 500 Juta - Rp 1 Miliar</option>
+            <option value="OVER_1000">&gt; Rp 1 Miliar</option>
+          </select>
+        </div>
+
+        <!-- Dropdown Urutan -->
+        <div class="lg:col-span-2">
+          <select id="sortFilter" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-bjt-red">
+            <option value="DEFAULT">Urutan Kode</option>
+            <option value="PRICE_ASC">Harga Terendah</option>
+            <option value="PRICE_DESC">Harga Tertinggi</option>
+            <option value="LAND_DESC">Tanah Terluas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <p>Menampilkan <strong id="resultCount" class="text-slate-800">23</strong> aset lelang sesuai kriteria</p>
+        <button type="button" onclick="resetAllFilters()" class="text-bjt-red hover:underline font-bold">Reset Filter</button>
+      </div>
+    </div>
+
+    <!-- Grid 3 Kolom Kartu Aset -->
+    <div id="assetGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-white rounded-3xl border border-slate-200 p-12 text-center">
+      <div class="w-14 h-14 rounded-2xl bg-red-50 text-bjt-red mx-auto flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-slate-900">Aset Tidak Ditemukan</h3>
+      <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Tidak ada objek lelang yang sesuai dengan kata kunci atau filter yang Anda pilih.</p>
+      <button type="button" onclick="resetAllFilters()" class="mt-5 px-5 py-2.5 rounded-xl bg-bjt-red text-white text-sm font-bold hover:bg-bjt-crimson transition">
+        Tampilkan Semua Aset
+      </button>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. BAGIAN CARA LELANG (#cara-lelang)
+  ====================================================================== -->
+  <section id="cara-lelang" class="bg-white border-y border-slate-200 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-bjt-red">Prosedur Resmi</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Tahapan Mengikuti Lelang Agunan</h2>
+        <p class="text-sm text-slate-600 mt-2">Seluruh transaksi lelang dilaksanakan secara transparan melalui sistem e-Auction KPKNL pada situs resmi pemerintah.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <span class="w-9 h-9 rounded-xl bg-bjt-red text-white font-extrabold text-sm flex items-center justify-center">01</span>
+          <h3 class="font-bold text-slate-900 mt-4">Survei &amp; Verifikasi Aset</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Hubungi petugas Bank Jatim Cabang Caruban untuk meninjau lokasi fisik objek serta memeriksa kelengkapan dokumen legalitas.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <span class="w-9 h-9 rounded-xl bg-bjt-red text-white font-extrabold text-sm flex items-center justify-center">02</span>
+          <h3 class="font-bold text-slate-900 mt-4">Registrasi Akun Lelang</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Daftarkan akun peserta pada portal <strong>lelang.go.id</strong> dengan melengkapi KTP, NPWP, dan nomor rekening bank aktif.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <span class="w-9 h-9 rounded-xl bg-bjt-red text-white font-extrabold text-sm flex items-center justify-center">03</span>
+          <h3 class="font-bold text-slate-900 mt-4">Setor Uang Jaminan</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Setorkan uang jaminan lelang ke Virtual Account KPKNL paling lambat 1 hari kalender sebelum jadwal pelaksanaan lelang.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <span class="w-9 h-9 rounded-xl bg-bjt-red text-white font-extrabold text-sm flex items-center justify-center">04</span>
+          <h3 class="font-bold text-slate-900 mt-4">Penawaran &amp; Pelunasan</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Ajukan penawaran harga secara daring. Pemenang wajib melunasi sisa harga lelang maksimal 5 hari kerja setelah dinyatakan menang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. FOOTER KONTAK CABANG (#kontak-cabang)
+  ====================================================================== -->
+  <footer id="kontak-cabang" class="bg-slate-900 text-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
+        <div>
+          <span class="text-base font-extrabold text-white tracking-tight">PT BANK PEMBANGUNAN DAERAH JAWA TIMUR Tbk</span>
+          <p class="text-xs text-red-400 font-bold mt-1">Kantor Cabang Caruban</p>
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+            Jl. Panglima Sudirman No. 55, Caruban, Kec. Mejayan, Kabupaten Madiun, Jawa Timur 63153.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Petugas Informasi Lelang</h4>
+          <ul class="mt-3 space-y-2 text-xs">
+            <li>• <strong>Oskar</strong> : <a href="https://wa.me/628123354332" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">0812 3354 332</a></li>
+            <li>• <strong>Prandika</strong> : <a href="https://wa.me/6282234377432" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">0822 3437 7432</a></li>
+            <li>• <strong>Gita</strong> : <a href="https://wa.me/6281333960966" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">0813 3396 0966</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Catatan Penting</h4>
+          <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+            Objek lelang dijual dalam kondisi apa adanya (<em>as is</em>). Harga limit dan jadwal lelang dapat berubah sewaktu-waktu sesuai ketentuan KPKNL dan Bank Jatim.
+          </p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <p>&copy; 2026 Bank Jatim Kantor Cabang Caruban. Hak Cipta Dilindungi.</p>
+        <p>Portal Resmi Lelang: <a href="https://lelang.go.id" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:underline">lelang.go.id</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       6. MODAL DETAIL ASET DUA KOLOM + TAB SIMULASI BIAYA LELANG
+  ====================================================================== -->
+  <div id="assetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white w-full max-w-5xl rounded-3xl shadow-2xl overflow-hidden my-auto border border-slate-200">
+      <!-- Header Merah Bank Jatim -->
+      <div class="bg-bjt-red text-white px-5 sm:px-7 py-4 sm:py-5 flex items-start justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalCode" class="px-2.5 py-0.5 rounded-md bg-white text-bjt-red text-xs font-extrabold tracking-wide">BJT-CRB-001</span>
+            <span id="modalCertBadge" class="px-2.5 py-0.5 rounded-md bg-white/15 border border-white/25 text-white text-xs font-bold">SHM</span>
+            <span id="modalCategory" class="text-xs font-semibold text-red-100">Tanah &amp; Bangunan</span>
+          </div>
+          <h2 id="modalTitle" class="text-lg sm:text-xl font-extrabold tracking-tight uppercase leading-snug">
+            TANAH &amp; BANGUNAN SELASAR
+          </h2>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition shrink-0" aria-label="Tutup">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-7 max-h-[82vh] overflow-y-auto space-y-6">
+        <!-- Layout Dua Kolom -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Kolom Kiri: Galeri Foto -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="relative rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] group border border-slate-200">
+              <img id="modalMainImg" src="" alt="Foto Aset" onclick="openLightbox()" class="w-full h-full object-cover cursor-zoom-in transition duration-300" />
+
+              <!-- Top Badges -->
+              <div class="absolute top-3 right-3 flex items-center gap-2">
+                <span id="modalPhotoCounter" class="px-3 py-1 rounded-lg bg-slate-950/75 text-white text-xs font-bold backdrop-blur-sm">Foto 1 / 4</span>
+                <button type="button" onclick="openLightbox()" class="px-3 py-1 rounded-lg bg-bjt-red hover:bg-bjt-crimson text-white text-xs font-bold shadow flex items-center gap-1.5 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                  Perbesar Foto
+                </button>
+              </div>
+
+              <!-- Panah Kiri / Kanan -->
+              <button type="button" onclick="changeModalPhoto(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950/85 text-white flex items-center justify-center transition" aria-label="Sebelumnya">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button type="button" onclick="changeModalPhoto(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950/85 text-white flex items-center justify-center transition" aria-label="Berikutnya">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <!-- Caption Kiri Bawah -->
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent px-4 py-3 flex items-center justify-between gap-2">
+                <span id="modalPhotoCaption" class="px-2.5 py-1 rounded-md bg-slate-950/75 text-white text-xs font-semibold">Tampak Depan</span>
+                <span class="text-[11px] text-slate-200 hidden sm:inline">Klik untuk memperbesar</span>
+              </div>
+            </div>
+
+            <!-- Strip Thumbnail Dinamis (3 atau 4 Foto) -->
+            <div id="modalThumbnails" class="grid grid-cols-4 gap-2.5"></div>
+          </div>
+
+          <!-- Kolom Kanan: Harga Limit, Luas Tanah & Bangunan, Kontak Petugas -->
+          <div class="lg:col-span-5 space-y-4">
+            <!-- Kartu Harga Limit Lelang -->
+            <div class="rounded-2xl bg-bjt-soft border border-red-200/80 p-4 sm:p-5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-bjt-red">HARGA LIMIT LELANG</span>
+              <p id="modalPrice" class="text-2xl sm:text-3xl font-extrabold text-bjt-red mt-1 tracking-tight">Rp 1.055.400.000</p>
+            </div>
+
+            <!-- Kartu Luas Tanah & Luas Bangunan -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">LUAS TANAH</span>
+                <p id="modalLandArea" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">409 m²</p>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">LUAS BANGUNAN</span>
+                <p id="modalBuildingArea" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">135 m²</p>
+              </div>
+            </div>
+
+            <!-- Kartu Kontak Petugas Cab. Caruban -->
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-bjt-red flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  KONTAK PETUGAS
+                </span>
+                <span class="text-[11px] font-semibold text-slate-400">Cab. Caruban</span>
+              </div>
+
+              <div class="divide-y divide-slate-100 text-sm">
+                <div class="py-2 flex items-center justify-between">
+                  <span class="font-bold text-slate-800">Oskar</span>
+                  <a id="waOskar" href="https://wa.me/628123354332" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-emerald-600 hover:text-emerald-700">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    0812 3354 332
+                  </a>
+                </div>
+                <div class="py-2 flex items-center justify-between">
+                  <span class="font-bold text-slate-800">Prandika</span>
+                  <a id="waPrandika" href="https://wa.me/6282234377432" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-emerald-600 hover:text-emerald-700">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    0822 3437 7432
+                  </a>
+                </div>
+                <div class="py-2 flex items-center justify-between">
+                  <span class="font-bold text-slate-800">Gita</span>
+                  <a id="waGita" href="https://wa.me/6281333960966" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-emerald-600 hover:text-emerald-700">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    0813 3396 0966
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs Navigation: Spesifikasi & Legalitas | Simulasi Biaya Lelang -->
+        <div>
+          <div class="flex border-b border-slate-200 gap-6">
+            <button type="button" id="tabBtnSpec" onclick="switchModalTab('spec')" class="pb-3 text-sm font-extrabold text-bjt-red border-b-2 border-bjt-red transition">
+              Spesifikasi &amp; Legalitas
+            </button>
+            <button type="button" id="tabBtnSim" onclick="switchModalTab('sim')" class="pb-3 text-sm font-bold text-slate-500 hover:text-slate-800 border-b-2 border-transparent transition">
+              Simulasi Biaya Lelang
+            </button>
+          </div>
+
+          <!-- Tab 1: Spesifikasi & Legalitas -->
+          <div id="tabContentSpec" class="pt-5 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <span class="text-xs font-semibold text-slate-500">Bukti Kepemilikan &amp; Atas Nama</span>
+                <p id="modalCertDetail" class="font-bold text-slate-900 mt-1">SHM</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <span class="text-xs font-semibold text-slate-500">Wilayah Kecamatan / Kota</span>
+                <p id="modalDistrict" class="font-bold text-slate-900 mt-1">Wonoasri, Kab. Madiun</p>
+              </div>
+              <div class="sm:col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <span class="text-xs font-semibold text-slate-500">Alamat Lengkap Objek Lelang</span>
+                <p id="modalAddress" class="font-bold text-slate-900 mt-1">-</p>
+              </div>
+              <div class="sm:col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <span class="text-xs font-semibold text-slate-500">Deskripsi &amp; Keunggulan Objek</span>
+                <p id="modalDesc" class="text-slate-700 mt-1 leading-relaxed">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Simulasi Biaya Lelang -->
+          <div id="tabContentSim" class="hidden pt-5 space-y-4">
+            <div id="simAvailableBox" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-semibold text-slate-500">Uang Jaminan Lelang (20%)</span>
+                <p id="simDeposit" class="text-lg font-extrabold text-slate-900 mt-1">Rp 0</p>
+                <span class="text-[11px] text-slate-400">Disetor sebelum lelang</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <span class="text-xs font-semibold text-slate-500">Estimasi Bea Lelang Pembeli (2%)</span>
+                <p id="simBuyerFee" class="text-lg font-extrabold text-slate-900 mt-1">Rp 0</p>
+                <span class="text-[11px] text-slate-400">Sesuai ketentuan KPKNL</span>
+              </div>
+              <div class="p-4 rounded-2xl bg-bjt-soft border border-red-200">
+                <span class="text-xs font-semibold text-bjt-red">Estimasi Total Siap Dana</span>
+                <p id="simTotalEst" class="text-lg font-extrabold text-bjt-red mt-1">Rp 0</p>
+                <span class="text-[11px] text-red-700/75">Belum termasuk BPHTB &amp; balik nama</span>
+              </div>
+            </div>
+            <div id="simZeroPriceBox" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800 leading-relaxed">
+              Nilai limit lelang untuk objek ini sedang dalam penyesuaian. Silakan hubungi petugas Bank Jatim Cabang Caruban (<strong>Oskar</strong>, <strong>Prandika</strong>, atau <strong>Gita</strong>) untuk informasi rincian nilai limit dan uang jaminan terbaru.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
+        <button type="button" onclick="closeDetailModal()" class="px-6 py-2.5 rounded-xl bg-bjt-red hover:bg-bjt-crimson text-white text-sm font-bold shadow transition">
+          Tutup Detail
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       7. LIGHTBOX FULLSCREEN
+  ====================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4">
+    <button type="button" onclick="closeLightbox()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center" aria-label="Tutup">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <button type="button" onclick="changeModalPhoto(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center" aria-label="Sebelumnya">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+    <div class="max-w-5xl max-h-[88vh] flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="Perbesar Foto" class="max-h-[80vh] w-auto rounded-xl object-contain" />
+      <p id="lightboxCaption" class="text-white text-sm font-semibold mt-3 text-center"></p>
+    </div>
+    <button type="button" onclick="changeModalPhoto(1)" class="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center" aria-label="Berikutnya">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       8. JAVASCRIPT LOGIKA KATALOG & PENANGANAN FOTO LOKAL
+  ====================================================================== -->
+  <script>
+    // SVG Banner Korporat Bank Jatim Caruban apabila file foto lokal belum tersedia di server
+    function buildCorporateFallback(code, title, address) {
+      const safeTitle = (title || 'OBJEK LELANG BANK JATIM').slice(0, 44).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const safeAddr = (address || 'Kantor Cabang Caruban').slice(0, 56).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7F1D1D"/>
+              <stop offset="55%" stop-color="#B91C1C"/>
+              <stop offset="100%" stop-color="#450A0A"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="500" fill="url(#bg)"/>
+          <g fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5">
+            <path d="M-40 120 C 120 50, 260 190, 440 115 C 600 45, 710 155, 860 100"/>
+            <path d="M-40 340 C 110 270, 280 410, 460 330 C 620 260, 720 370, 860 315"/>
+            <circle cx="690" cy="110" r="130"/>
+            <circle cx="690" cy="110" r="85"/>
+          </g>
+          <text x="48" y="135" fill="#FECACA" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="2">BANK JATIM CABANG CARUBAN • ${code}</text>
+          <text x="48" y="185" fill="#FFFFFF" font-family="sans-serif" font-size="25" font-weight="800">${safeTitle}</text>
+          <text x="48" y="222" fill="#FEE2E2" font-family="sans-serif" font-size="16" font-weight="500">${safeAddr}</text>
+          <rect x="48" y="385" width="248" height="36" rx="8" fill="#000000" fill-opacity="0.32"/>
+          <text x="64" y="408" fill="#FCA5A5" font-family="sans-serif" font-size="13" font-weight="600">Dokumentasi Objek Lelang Resmi</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // Otomatis mencoba variasi ekstensi (.jpg, .jpeg, .png, .webp, .JPG, .JPEG, .PNG) & variasi kapital nama file
+    function handleLocalImageError(imgEl, rawUrl, fallbackUrl) {
+      if (!imgEl.dataset.triedList) {
+        const dotIdx = rawUrl.lastIndexOf('.');
+        const base = dotIdx !== -1 ? rawUrl.substring(0, dotIdx) : rawUrl;
+        const slashIdx = base.lastIndexOf('/');
+        const dir = slashIdx !== -1 ? base.substring(0, slashIdx + 1) : '';
+        const fileName = slashIdx !== -1 ? base.substring(slashIdx + 1) : base;
+
+        const baseNameVariants = [
+          fileName,
+          fileName.toLowerCase(),
+          fileName.toUpperCase()
+        ];
+        if (fileName.endsWith('_2')) {
+          const stripped = fileName.slice(0, -2);
+          baseNameVariants.push(stripped, stripped.toLowerCase(), stripped.toUpperCase());
+        }
+
+        const dirVariants = [dir];
+        if (dir === 'foto/suparman2/') {
+          dirVariants.push('foto/suparman/');
+        }
+        if (dir === 'foto/imam2/' || dir === 'foto/imam3/') {
+          dirVariants.push('foto/imam/');
+        }
+
+        const nameVariants = Array.from(new Set(baseNameVariants));
+        const exts = ['.jpg', '.jpeg', '.png', '.webp', '.JPG', '.JPEG', '.PNG'];
+        const candidates = [];
+
+        dirVariants.forEach(d => {
+          nameVariants.forEach(nv => {
+            exts.forEach(ext => {
+              const full = d + nv + ext;
+              if (full !== rawUrl && !candidates.includes(full)) {
+                candidates.push(full);
+              }
+            });
+          });
+        });
+
+        imgEl.dataset.triedList = JSON.stringify(candidates);
+        imgEl.dataset.tryIndex = '0';
+      }
+
+      const list = JSON.parse(imgEl.dataset.triedList || '[]');
+      const idx = parseInt(imgEl.dataset.tryIndex || '0', 10);
+
+      if (idx < list.length) {
+        imgEl.dataset.tryIndex = String(idx + 1);
+        imgEl.src = list[idx];
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = fallbackUrl;
+      }
+    }
+
+    // DATA OBJEK LELANG RESMI BANK JATIM CABANG CARUBAN
+    const auctionAssets = [
+      {
+        id: "BJT-CRB-001",
+        title: "TANAH & BANGUNAN SELASAR",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM a.n. Ariadi",
+        district: "Wonoasri",
+        regionLabel: "Wonoasri, Kab. Madiun",
+        address: "Jl. Raya Madiun-Nganjuk, Desa Klitik, Kecamatan Wonoasri, Kab. Madiun",
+        landArea: 409,
+        buildingArea: 135,
+        price: 799000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan komersial strategis tepat di tepi jalan raya utama Madiun–Nganjuk (Desa Klitik, Wonoasri). Memiliki akses gerbang lebar, area parkir luas, dan prospek tinggi untuk usaha maupun gudang.",
+        photos: [
+          { url: "foto/ariadi/ariadi1.jpeg", caption: "Tampak Depan Gerbang Hijau & Area Parkir" },
+          { url: "foto/ariadi/ariadi2.jpeg", caption: "Tampak Samping & Akses Jalan Raya Utama" },
+          { url: "foto/ariadi/ariadi3.jpeg", caption: "Kondisi Lingkungan Sekitar Aset" },
+          { url: "foto/ariadi/ariadi4.jpeg", caption: "Tampak Depan Keseluruhan Bangunan" }
+        ]
+      },
+      {
+        id: "BJT-CRB-002",
+        title: "HUNIAN MODERN 2 LANTAI SIAP HUNI — PILANGBANGO KOTA MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 1518 a.n. Wawan Gunawan",
+        district: "Kartoharjo",
+        regionLabel: "Kartoharjo, Kota Madiun",
+        address: "Kel. Pilangbango, Kec. Kartoharjo, Kota Madiun",
+        landArea: 96,
+        buildingArea: 130,
+        price: 349000000,
+        status: "Tersedia Lelang",
+        description: "Hunian modern 2 lantai dengan carport luas, balkon lantai atas, dan lingkungan permukiman yang nyaman di Kelurahan Pilangbango, Kecamatan Kartoharjo, Kota Madiun.",
+        photos: [
+          { url: "foto/wawan/gunawan1.jpeg", caption: "Tampak Depan Hunian 2 Lantai & Carport" },
+          { url: "foto/wawan/gunawan2.jpg", caption: "Area Ruang Dalam Lantai Atas" },
+          { url: "foto/wawan/gunawan3.jpg", caption: "Tampak Fasad & Akses Jalan Lingkungan" },
+          { url: "foto/wawan/gunawan4.jpg", caption: "Area Teras & Ruang Utama Lantai Bawah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-003",
+        title: "BANGUNAN RUMAH BERTINGKAT DI TENGAH PERKOTAAN — KADIPIRO SURAKARTA",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 07185 a.n. Hibba Al Kanzu",
+        district: "Banjarsari",
+        regionLabel: "Banjarsari, Kota Surakarta",
+        address: "Jl. Samudra Pasai 7 RT 01 RW 05 No. 41, Kel. Kadipiro, Kec. Banjarsari, Kota Surakarta",
+        landArea: 766,
+        buildingArea: 799,
+        price: 4990000000,
+        status: "Tersedia Lelang",
+        description: "Bangunan rumah bertingkat berkapasitas besar di kawasan perkotaan Kadipiro, Banjarsari, Kota Surakarta. Berdiri di atas lahan luas 766 m² dengan total luas bangunan 799 m², ideal untuk hunian keluarga besar, kantor, maupun guest house.",
+        photos: [
+          { url: "foto/hibba/HIBBA1.jpg", caption: "Tampak Depan Bangunan Bertingkat & Halaman" },
+          { url: "foto/hibba/HIBBA2.jpg", caption: "Akses Jalan Lingkungan & Pagar Depan" },
+          { url: "foto/hibba/HIBBA3.jpg", caption: "Tampak Bangunan Utama Bagian Depan" },
+          { url: "foto/hibba/HIBBA4.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-004",
+        title: "TANAH & BANGUNAN KOMERSIAL DAN HUNIAN LUAS BERPROSPEK TINGGI — SUKOSARI BABADAN PONOROGO",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 00978 a.n. Christian Dwi Ertanto",
+        district: "Babadan",
+        regionLabel: "Babadan, Kab. Ponorogo",
+        address: "Ds. Sukosari, Kec. Babadan, Kab. Ponorogo",
+        landArea: 495,
+        buildingArea: 594,
+        price: 1299000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan berskala luas (LT 495 m² / LB 594 m²) di Desa Sukosari, Kecamatan Babadan, Kabupaten Ponorogo. Memiliki tata ruang lega dan prospek investasi tinggi untuk tempat tinggal maupun kegiatan usaha.",
+        photos: [
+          { url: "foto/christian/christian1.jpg", caption: "Tampak Depan Objek Lelang" },
+          { url: "foto/christian/christian2.jpg", caption: "Tampak Samping & Area Bangunan" },
+          { url: "foto/christian/christian3.jpg", caption: "Kondisi Bagian Dalam Bangunan" },
+          { url: "foto/christian/christian4.jpg", caption: "Peta Lokasi & Akses Lingkungan" }
+        ]
+      },
+      {
+        id: "BJT-CRB-005",
+        title: "TANAH & BANGUNAN HUNIAN ASRI BERHALAMAN LUAS — SIDOREJO SARADAN MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 01339 a.n. Suparman",
+        district: "Saradan",
+        regionLabel: "Saradan, Kab. Madiun",
+        address: "Jl. Lingkungan, Ds. Sidorejo, Kec. Saradan, Kab. Madiun",
+        landArea: 473,
+        buildingArea: 205,
+        price: 187000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan hunian dengan halaman depan luas dan akses jalan lingkungan yang nyaman di Desa Sidorejo, Kecamatan Saradan, Kabupaten Madiun. Cocok untuk tempat tinggal keluarga maupun investasi properti jangka panjang.",
+        photos: [
+          { url: "foto/suparman/suparman1.jpg", caption: "Tampak Depan & Area Halaman" },
+          { url: "foto/suparman/suparman2.jpg", caption: "Tampak Samping & Teras Bangunan" },
+          { url: "foto/suparman/suparman3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-006",
+        title: "TANAH & BANGUNAN HUNIAN NYAMAN LINGKUNGAN ASRI — SIDOREJO SARADAN MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 02376 a.n. Marsinem",
+        district: "Saradan",
+        regionLabel: "Saradan, Kab. Madiun",
+        address: "Jl. Lingkungan, Ds. Sidorejo, Kec. Saradan, Kab. Madiun",
+        landArea: 285,
+        buildingArea: 138,
+        price: 99900000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan hunian dengan halaman depan luas di lingkungan permukiman yang tenang dan asri di Desa Sidorejo, Kecamatan Saradan, Kabupaten Madiun. Memiliki luas tanah 285 m² dan bangunan 138 m² yang cocok untuk tempat tinggal keluarga.",
+        photos: [
+          { url: "foto/marsinem/marsinem1.jpg", caption: "Tampak Depan Bangunan & Halaman" },
+          { url: "foto/marsinem/marsinem2.jpg", caption: "Tampak Fasad Depan & Teras Rumah" },
+          { url: "foto/marsinem/marsinem3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-007",
+        title: "TANAH & BANGUNAN PEKARANGAN SUPER LUAS TEPI JALAN RAYA — BUDURAN WONOASRI MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 16 & 17",
+        district: "Wonoasri",
+        regionLabel: "Wonoasri, Kab. Madiun",
+        address: "Desa Buduran, Kec. Wonoasri, Kab. Madiun",
+        landArea: 2003,
+        buildingArea: 276,
+        price: 1299000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan dengan lahan pekarangan super luas (total 2.003 m² dari 2 sertifikat SHM No. 16 & 17) dan bangunan seluas 276 m² tepat di tepi jalan beraspal Desa Buduran, Kecamatan Wonoasri, Kabupaten Madiun. Memiliki halaman depan lega dan akses kendaraan sangat mudah.",
+        photos: [
+          { url: "foto/fitri/fitri1.jpg", caption: "Tampak Depan & Akses Jalan Raya Beraspal" },
+          { url: "foto/fitri/fitri2.jpg", caption: "Tampak Samping & Area Halaman Depan Luas" },
+          { url: "foto/fitri/fitri3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah (2 SHM)" }
+        ]
+      },
+      {
+        id: "BJT-CRB-008",
+        title: "TANAH & BANGUNAN HUNIAN LUAS BERHALAMAN PAVING — KEBONAGUNG BALEREJO MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 644 a.n. Sunjoto",
+        district: "Balerejo",
+        regionLabel: "Balerejo, Kab. Madiun",
+        address: "Desa Kebonagung, Kecamatan Balerejo, Kab. Madiun",
+        landArea: 814,
+        buildingArea: 315,
+        price: 589000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan hunian berskala luas (LT 814 m² / LB 315 m²) dengan pagar depan kokoh, akses jalan paving lingkungan rapi, dan halaman dalam luas di Desa Kebonagung, Kecamatan Balerejo, Kabupaten Madiun.",
+        photos: [
+          { url: "foto/sunjoto/sunjoto1.jpg", caption: "Tampak Depan & Akses Jalan Paving" },
+          { url: "foto/sunjoto/sunjoto2.jpg", caption: "Area Halaman Dalam & Teras Bangunan" },
+          { url: "foto/sunjoto/sunjoto3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-009",
+        title: "TANAH & BANGUNAN HUNIAN EKONOMIS SIAP HUNI — SIDOREJO SARADAN MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 02054 a.n. Warsini",
+        district: "Saradan",
+        regionLabel: "Saradan, Kab. Madiun",
+        address: "Jl. Lingkungan, Ds. Sidorejo, Kec. Saradan, Kab. Madiun",
+        landArea: 187,
+        buildingArea: 126,
+        price: 108000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan hunian dengan harga sangat terjangkau di lingkungan permukiman yang tenang di Desa Sidorejo, Kecamatan Saradan, Kabupaten Madiun. Memiliki luas tanah 187 m² dan bangunan 126 m² dengan akses jalan lingkungan yang mudah dijangkau.",
+        photos: [
+          { url: "foto/warsini/warsini1.jpg", caption: "Tampak Depan Bangunan & Teras" },
+          { url: "foto/warsini/warsini2.jpg", caption: "Tampak Samping & Akses Jalan Lingkungan" },
+          { url: "foto/warsini/warsini3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-010",
+        title: "TANAH & BANGUNAN USAHA DAN HUNIAN STRATEGIS TEPI JALAN — NGAMPEL MEJAYAN MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 02009 a.n. Paidi suami Sukesi",
+        district: "Mejayan",
+        regionLabel: "Mejayan, Kab. Madiun",
+        address: "Ds. Ngampel, Kec. Mejayan, Kab. Madiun",
+        landArea: 140,
+        buildingArea: 100,
+        price: 239000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan komersial sekaligus hunian strategis tepat di tepi jalan raya Desa Ngampel, Kecamatan Mejayan, Kabupaten Madiun. Memiliki luas tanah 140 m² dan bangunan 100 m² dengan akses jalan beraspal lebar yang cocok untuk tempat usaha maupun tempat tinggal.",
+        photos: [
+          { url: "foto/paidi/paidi1.jpg", caption: "Tampak Depan & Batas Bidang Bangunan" },
+          { url: "foto/paidi/paidi2.jpg", caption: "Tampak Samping & Akses Jalan Beraspal" },
+          { url: "foto/paidi/paidi3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-011",
+        title: "TANAH & BANGUNAN TOKO DAN USAHA STRATEGIS TEPI JALAN RAYA — BATOK GEMARANG MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 0137 a.n. Imam Al Qohar",
+        district: "Gemarang",
+        regionLabel: "Gemarang, Kab. Madiun",
+        address: "Ds. Batok, Kec. Gemarang, Kab. Madiun",
+        landArea: 55,
+        buildingArea: 40,
+        price: 49000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan usaha/toko bernilai investasi sangat terjangkau tepat di tepi jalan raya beraspal Desa Batok, Kecamatan Gemarang, Kabupaten Madiun (dekat Kantor Desa Batok). Memiliki luas tanah 55 m² dan bangunan 40 m² yang siap dimanfaatkan untuk kegiatan niaga maupun kios usaha.",
+        photos: [
+          { url: "foto/imam/imam1.jpg", caption: "Tampak Depan Bangunan & Batas Objek Lelang" },
+          { url: "foto/imam/imam2.jpg", caption: "Tampak Fasad Toko & Akses Jalan Raya" },
+          { url: "foto/imam/imam3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-012",
+        title: "RUMAH TINGGAL LUAS DENGAN TERAS & AREA GARASI — BATOK GEMARANG MADIUN",
+        category: "Rumah Tinggal",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 00229 a.n. Imam Al Qohar",
+        district: "Gemarang",
+        regionLabel: "Gemarang, Kab. Madiun",
+        address: "Ds. Batok, Kec. Gemarang, Kab. Madiun",
+        landArea: 974,
+        buildingArea: 500,
+        price: 306000000,
+        status: "Tersedia Lelang",
+        description: "Aset rumah tinggal berkapasitas besar di lingkungan asri Desa Batok, Kecamatan Gemarang, Kabupaten Madiun (dekat Masjid Baitul Hikmah). Berdiri di atas tanah luas 974 m² dengan luas bangunan 500 m², dilengkapi teras panjang dan area garasi kendaraan yang lega.",
+        photos: [
+          { url: "foto/imam2/imam2_1.jpg", caption: "Tampak Depan Teras & Bangunan Utama" },
+          { url: "foto/imam2/imam2_2.jpg", caption: "Area Garasi & Bangunan Samping" },
+          { url: "foto/imam2/imam2_3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-013",
+        title: "TANAH PEKARANGAN LUAS BERNILAI INVESTASI TINGGI — BATOK GEMARANG MADIUN",
+        category: "Tanah Pekarangan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 01726 a.n. Imam Al Qohar",
+        district: "Gemarang",
+        regionLabel: "Gemarang, Kab. Madiun",
+        address: "Ds. Batok, Kec. Gemarang, Kab. Madiun",
+        landArea: 1762,
+        buildingArea: 0,
+        price: 89000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah pekarangan produktif dengan hamparan luas mencapai 1.762 m² di lingkungan alami Desa Batok, Kecamatan Gemarang, Kabupaten Madiun. Sangat prospektif untuk investasi lahan jangka panjang, perkebunan, maupun pengembangan hunian pedesaan dengan harga limit sangat terjangkau.",
+        photos: [
+          { url: "foto/imam3/imam3_1.jpg", caption: "Tampak Lokasi Lahan & Akses Jalan" },
+          { url: "foto/imam3/imam3_2.jpg", caption: "Kondisi Area Tanah Pekarangan" },
+          { url: "foto/imam3/imam3_3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-014",
+        title: "TANAH PEKARANGAN EKSTENSIF 6.090 M² PROSPEK AGRO & INVESTASI — BATOK GEMARANG MADIUN",
+        category: "Tanah Pekarangan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 00785 a.n. Siti Amini",
+        district: "Gemarang",
+        regionLabel: "Gemarang, Kab. Madiun",
+        address: "Ds. Batok, Kec. Gemarang, Kab. Madiun",
+        landArea: 6090,
+        buildingArea: 0,
+        price: 119000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah pekarangan super luas mencapai 6.090 m² di kawasan hijau Desa Batok, Kecamatan Gemarang, Kabupaten Madiun (dekat akses Jl. Wilis). Sangat ideal untuk investasi lahan jangka panjang, agribisnis, perkebunan produktif, maupun tabungan aset dengan harga limit sangat kompetitif.",
+        photos: [
+          { url: "foto/siti/siti1.jpg", caption: "Tampak Hamparan Lahan & Vegetasi" },
+          { url: "foto/siti/siti2.jpg", caption: "Kondisi Kontur & Area Tanah Pekarangan" },
+          { url: "foto/siti/siti3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-015",
+        title: "TANAH & BANGUNAN TOKO DAN GUDANG KOMERSIAL TEPI JALAN — DIMONG MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 781 a.n. Sugeng Mukti (UD Lestari Abadi Dimong Madiun)",
+        district: "Madiun",
+        regionLabel: "Kec. Madiun, Kab. Madiun",
+        address: "Desa Dimong, Kecamatan Madiun, Kab. Madiun",
+        landArea: 450,
+        buildingArea: 172,
+        price: 599000000,
+        status: "Tersedia Lelang",
+        description: "Aset komersial tanah dan bangunan lengkap terdiri atas ruang toko seluas 49 m² dan gudang seluas 123 m² (total luas bangunan 172 m²) di atas lahan 450 m² tepat di tepi jalan raya Desa Dimong, Kecamatan Madiun, Kabupaten Madiun. Sangat strategis untuk pusat distribusi, toko kelontong/grosir, maupun tempat usaha.",
+        photos: [
+          { url: "foto/sugeng/sugeng1.jpg", caption: "Tampak Depan Area Toko & Gudang" },
+          { url: "foto/sugeng/sugeng2.jpg", caption: "Tampak Samping & Akses Jalan Raya Dimong" },
+          { url: "foto/sugeng/sugeng3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-016",
+        title: "TANAH & BANGUNAN KOMERSIAL DAN HUNIAN LUAS TEPI JALAN — BALEREJO MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 1653 a.n. Mulyadi",
+        district: "Balerejo",
+        regionLabel: "Balerejo, Kab. Madiun",
+        address: "Desa Balerejo, Kecamatan Balerejo, Kab. Madiun, Prov. Jawa Timur",
+        landArea: 575,
+        buildingArea: 415,
+        price: 799000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan berkapasitas besar (LT 575 m² / LB 415 m²) tepat di tepi jalan raya utama Jl. Kebonagung, Desa Balerejo, Kecamatan Balerejo, Kabupaten Madiun. Dilengkapi kanopi teras luas, pagar depan, dan halaman parkir memadai sehingga sangat strategis untuk tempat usaha, gudang, maupun hunian.",
+        photos: [
+          { url: "foto/mulyadi/mulyadi1.jpg", caption: "Tampak Depan Bangunan & Area Parkir" },
+          { url: "foto/mulyadi/mulyadi2.jpg", caption: "Tampak Samping & Akses Jalan Raya Utama" },
+          { url: "foto/mulyadi/mulyadi3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-017",
+        title: "TANAH & BANGUNAN KOMERSIAL 2 GEDUNG BERTINGKAT STRATEGIS — BANGUNSARI MEJAYAN MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 340 a.n. Winarto",
+        district: "Mejayan",
+        regionLabel: "Mejayan, Kab. Madiun",
+        address: "Kelurahan Bangunsari, Kecamatan Mejayan, Kab. Madiun",
+        landArea: 496,
+        buildingArea: 350,
+        price: 1646200000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan komersial representatif di pusat kota Caruban (Jl. Cempaka, Kelurahan Bangunsari, Kecamatan Mejayan, Kabupaten Madiun). Berdiri di atas tanah seluas 496 m² dengan 2 unit gedung bertingkat siap pakai—Gedung 1 seluas 210 m² dan Gedung 2 seluas 140 m² (total luas bangunan 350 m²), dilengkapi halaman parkir depan dan halaman dalam luas. Sangat ideal untuk lembaga pendidikan/sekolah, kantor, klinik, maupun tempat usaha.",
+        photos: [
+          { url: "foto/winarto/winarto1.jpg", caption: "Tampak Depan & Area Parkir Jalan Utama" },
+          { url: "foto/winarto/winarto2.jpg", caption: "Tampak Gedung 2 Lantai & Halaman Dalam" },
+          { url: "foto/winarto/winarto3.jpg", caption: "Peta Lokasi & Batas Bidang Tanah" }
+        ]
+      },
+      {
+        id: "BJT-CRB-018",
+        title: "TANAH & BANGUNAN STRATEGIS TEPI JALAN RAYA BERASPAL — KLITIK WONOASRI MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 1501",
+        district: "Wonoasri",
+        regionLabel: "Wonoasri, Kab. Madiun",
+        address: "Desa Klitik, Kecamatan Wonoasri, Kab. Madiun",
+        landArea: 254,
+        buildingArea: 0,
+        price: 149000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan dengan lokasi strategis tepat di tepi jalan raya beraspal Desa Klitik, Kecamatan Wonoasri, Kabupaten Madiun. Memiliki luas tanah 254 m² dengan akses kendaraan dua arah yang sangat mudah, cocok untuk pengembangan tempat usaha, kios, maupun hunian.",
+        photos: [
+          { url: "foto/shm1501/SHM1501_1.jpg", caption: "Tampak Depan & Batas Bidang Tanah" },
+          { url: "foto/shm1501/SHM1501_2.jpg", caption: "Kondisi Bangunan & Area Lahan Bagian Dalam" },
+          { url: "foto/shm1501/SHM1501_3.jpg", caption: "Akses Jalan Raya Beraspal Depan Objek" },
+          { url: "foto/shm1501/SHM1501_4.jpg", caption: "Tampak Samping & Lingkungan Sekitar Aset" }
+        ]
+      },
+      {
+        id: "BJT-CRB-019",
+        title: "TANAH PRODUKTIF LUAS 3.033 M² BERPROSPEK INVESTASI — KLITIK WONOASRI MADIUN",
+        category: "Tanah",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 1502",
+        district: "Wonoasri",
+        regionLabel: "Wonoasri, Kab. Madiun",
+        address: "Desa Klitik, Kecamatan Wonoasri, Kab. Madiun",
+        landArea: 3033,
+        buildingArea: 0,
+        price: 379000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah produktif berskala luas mencapai 3.033 m² di Desa Klitik, Kecamatan Wonoasri, Kabupaten Madiun. Memiliki hamparan lahan subur dengan batas jelas dan prospek pengembangan investasi jangka panjang, pertanian/agribisnis, maupun kaplingan.",
+        photos: [
+          { url: "foto/shm1502/shm1502_1.jpg", caption: "Tampak Hamparan Lahan & Batas Tembok" },
+          { url: "foto/shm1502/shm1502_2.jpg", caption: "Peta Lokasi & Batas Bidang Tanah (SHM 1502)" },
+          { url: "foto/shm1502/shm1502_3.jpg", caption: "Kondisi Lahan Produktif & Lingkungan Sekitar" }
+        ]
+      },
+      {
+        id: "BJT-CRB-020",
+        title: "TANAH & BANGUNAN HUNIAN DAN USAHA TEPI JALAN — BUDURAN WONOASRI MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 831",
+        district: "Wonoasri",
+        regionLabel: "Wonoasri, Kab. Madiun",
+        address: "Desa Buduran, Kecamatan Wonoasri, Kab. Madiun",
+        landArea: 88,
+        buildingArea: 40,
+        price: 89000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan bernilai ekonomis tepat di tepi jalan beraspal Desa Buduran, Kecamatan Wonoasri, Kabupaten Madiun. Memiliki luas tanah 88 m² dan bangunan 40 m² dengan akses jalan dua arah yang sangat mudah, cocok untuk hunian maupun tempat usaha kecil.",
+        photos: [
+          { url: "foto/shm831/shm831_1.jpg", caption: "Tampak Depan & Batas Bidang Objek Lelang" },
+          { url: "foto/shm831/shm831_2.jpg", caption: "Tampak Samping & Akses Jalan Raya Beraspal" },
+          { url: "foto/shm831/shm831_3.jpg", caption: "Kondisi Lingkungan & Jalan Sekitar Aset" }
+        ]
+      },
+      {
+        id: "BJT-CRB-021",
+        title: "TANAH SAWAH PRODUKTIF LUAS 2.575 M² BERPROSPEK INVESTASI — BUDURAN WONOASRI MADIUN",
+        category: "Tanah Sawah",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 1264",
+        district: "Wonoasri",
+        regionLabel: "Wonoasri, Kab. Madiun",
+        address: "Desa Buduran, Kecamatan Wonoasri, Kab. Madiun",
+        landArea: 2575,
+        buildingArea: 0,
+        price: 349000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah sawah produktif berskala luas mencapai 2.575 m² di kawasan pertanian subur Desa Buduran, Kecamatan Wonoasri, Kabupaten Madiun. Memiliki hamparan lahan datar dengan batas bidang yang jelas dan prospek investasi pertanian maupun tabungan aset jangka panjang.",
+        photos: [
+          { url: "foto/shm1264/shm1264_1.jpg", caption: "Tampak Hamparan Lahan Sawah Produktif" },
+          { url: "foto/shm1264/shm1264_2.jpg", caption: "Peta Lokasi & Batas Bidang Tanah (SHM 1264)" },
+          { url: "foto/shm1264/shm1264_3.jpg", caption: "Kondisi Area Lahan & Lingkungan Sekitar" },
+          { url: "foto/shm1264/shm1264_4.jpg", caption: "Tampak Sisi Lahan Sawah & Akses Pengairan" }
+        ]
+      },
+      {
+        id: "BJT-CRB-022",
+        title: "TANAH & BANGUNAN KOMERSIAL DAN HUNIAN LUAS TEPI JALAN — KEDUNGREJO BALEREJO MADIUN",
+        category: "Tanah & Bangunan",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 1022 & 1256",
+        district: "Balerejo",
+        regionLabel: "Balerejo, Kab. Madiun",
+        address: "Desa Kedungrejo, Kec. Balerejo, Kab. Madiun",
+        landArea: 1125,
+        buildingArea: 600,
+        price: 1119000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah dan bangunan berskala besar (LT 1.125 m² / LB 600 m² dari 2 sertifikat SHM No. 1022 & 1256) posisi sudut (hook) tepat di tepi jalan raya utama Desa Kedungrejo, Kecamatan Balerejo, Kabupaten Madiun. Dilengkapi pagar besi kokoh, halaman parkir depan luas, bangunan utama hunian, serta area gudang/los beratap tinggi di bagian samping dan belakang.",
+        photos: [
+          { url: "foto/shm1022_1256/shm1022_1256_1.jpg", caption: "Tampak Depan & Batas Bidang Objek Lelang" },
+          { url: "foto/shm1022_1256/shm1022_1256_2.jpg", caption: "Tampak Samping Sudut & Akses Jalan Lingkungan" },
+          { url: "foto/shm1022_1256/shm1022_1256_3.jpg", caption: "Area Halaman Belakang & Bangunan Tambahan" },
+          { url: "foto/shm1022_1256/shm1022_1256_4.jpg", caption: "Teras Bangunan Hunian Belakang" },
+          { url: "foto/shm1022_1256/shm1022_1256_5.jpg", caption: "Area Gudang & Bangunan Samping" },
+          { url: "foto/shm1022_1256/shm1022_1256_6.jpg", caption: "Teras & Fasad Bangunan Utama Bagian Depan" },
+          { url: "foto/shm1022_1256/shm1022_1256_7.jpg", caption: "Area Selasar Depan & Akses Menuju Gudang" },
+          { url: "foto/shm1022_1256/shm1022_1256_8.jpg", caption: "Tampak Keseluruhan dari Jalan Raya Utama" }
+        ]
+      },
+      {
+        id: "BJT-CRB-023",
+        title: "TANAH KOSONG STRATEGIS TEPI JALAN RAYA NASIONAL — JERUKGULUNG BALEREJO MADIUN",
+        category: "Tanah Kosong",
+        certificate: "SHM",
+        certificateDetail: "SHM No. 1172",
+        district: "Balerejo",
+        regionLabel: "Balerejo, Kab. Madiun",
+        address: "Jl. Raya Madiun-Nganjuk, Desa Jerukgulung, Kecamatan Balerejo, Kab. Madiun",
+        landArea: 131,
+        buildingArea: 0,
+        price: 89000000,
+        status: "Tersedia Lelang",
+        description: "Aset tanah kosong bernilai investasi tinggi tepat di tepi jalan raya nasional Madiun–Nganjuk, Desa Jerukgulung, Kecamatan Balerejo, Kabupaten Madiun. Memiliki luas tanah 131 m² dengan akses jalan raya utama antar kota yang sangat strategis untuk pembangunan kios usaha, ruko, maupun tabungan aset.",
+        photos: [
+          { url: "foto/shm1172/shm1172_1.jpg", caption: "Tampak Depan Bidang Tanah Kosong" },
+          { url: "foto/shm1172/shm1172_2.jpg", caption: "Akses Jalan Raya Nasional Madiun–Nganjuk" },
+          { url: "foto/shm1172/shm1172_3.jpg", caption: "Tampak Sisi Lahan & Bahu Jalan Utama" },
+          { url: "foto/shm1172/shm1172_4.jpg", caption: "Peta Lokasi & Batas Bidang Tanah (SHM 1172)" }
+        ]
+      }
+    ];
+
+    let activeModalAsset = null;
+    let activePhotoIndex = 0;
+
+    function formatRupiah(num) {
+      if (!num || num <= 0) return "Hubungi Petugas";
+      return "Rp " + Number(num).toLocaleString("id-ID");
+    }
+
+    function updateHeroStats() {
+      const totalEl = document.getElementById("statTotalAssets");
+      const distEl = document.getElementById("statTotalDistricts");
+
+      if (totalEl) totalEl.textContent = String(auctionAssets.length);
+      const uniqueDistricts = new Set(auctionAssets.map(a => a.district));
+      if (distEl) distEl.textContent = String(uniqueDistricts.size);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("mobileMenu").classList.add("hidden");
+    }
+
+    function triggerHeroSearch() {
+      const val = document.getElementById("heroSearchInput").value;
+      document.getElementById("searchInput").value = val;
+      renderCatalog();
+      document.getElementById("katalog").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetAllFilters() {
+      document.getElementById("heroSearchInput").value = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("districtFilter").value = "ALL";
+      document.getElementById("priceFilter").value = "ALL";
+      document.getElementById("sortFilter").value = "DEFAULT";
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const query = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const district = document.getElementById("districtFilter").value;
+      const priceRange = document.getElementById("priceFilter").value;
+      const sortBy = document.getElementById("sortFilter").value;
+
+      let filtered = auctionAssets.filter(item => {
+        const haystack = `${item.id} ${item.title} ${item.address} ${item.district} ${item.certificateDetail}`.toLowerCase();
+        const matchQuery = !query || haystack.includes(query);
+        const matchDistrict = district === "ALL" || item.district.toLowerCase() === district.toLowerCase();
+
+        let matchPrice = true;
+        if (priceRange === "UNDER_500") matchPrice = item.price > 0 && item.price <= 500000000;
+        else if (priceRange === "500_1000") matchPrice = item.price > 500000000 && item.price <= 1000000000;
+        else if (priceRange === "OVER_1000") matchPrice = item.price > 1000000000;
+
+        return matchQuery && matchDistrict && matchPrice;
+      });
+
+      if (sortBy === "PRICE_ASC") {
+        filtered.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
+      } else if (sortBy === "PRICE_DESC") {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (sortBy === "LAND_DESC") {
+        filtered.sort((a, b) => b.landArea - a.landArea);
+      }
+
+      document.getElementById("resultCount").textContent = filtered.length;
+      const grid = document.getElementById("assetGrid");
+      const empty = document.getElementById("emptyState");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      grid.innerHTML = filtered.map(asset => {
+        const primaryUrl = asset.photos[0].url;
+        const fallbackUrl = buildCorporateFallback(asset.id, asset.title, asset.address);
+        const priceDisplay = formatRupiah(asset.price);
+        const isCallPrice = !asset.price || asset.price <= 0;
+
+        return `
+          <article class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden card-shadow transition duration-300 flex flex-col">
+            <!-- Foto Utama Kartu -->
+            <div class="relative aspect-[16/10] bg-slate-900 overflow-hidden cursor-pointer group" onclick="openDetailModal('${asset.id}')">
+              <img
+                src="${primaryUrl}"
+                alt="${asset.title}"
+                onerror="handleLocalImageError(this, '${primaryUrl}', '${fallbackUrl}')"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20"></div>
+
+              <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-extrabold shadow">
+                  ${asset.status}
+                </span>
+                <span class="px-3 py-1 rounded-lg bg-slate-950/80 text-white text-[11px] font-extrabold tracking-wide backdrop-blur-sm">
+                  ${asset.id}
+                </span>
+              </div>
+
+              <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-white text-slate-900 text-[11px] font-extrabold shadow">
+                  ${asset.certificate}
+                </span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-950/75 text-white text-[11px] font-semibold backdrop-blur-sm">
+                  ${asset.category}
+                </span>
+              </div>
+            </div>
+
+            <!-- Isi Kartu -->
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+              <div>
+                <p class="text-xs font-bold text-bjt-red flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  ${asset.regionLabel}
+                </p>
+                <h3 onclick="openDetailModal('${asset.id}')" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1.5 leading-snug line-clamp-2 hover:text-bjt-red cursor-pointer transition">
+                  ${asset.title}
+                </h3>
+                <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+                  ${asset.address}
+                </p>
+              </div>
+
+              <div class="space-y-3.5 pt-1">
+                <!-- Spesifikasi LT & LB -->
+                <div class="grid grid-cols-2 gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+                  <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                    <span class="text-bjt-red">&#8599;</span>
+                    LT: ${asset.landArea} m²
+                  </div>
+                  <div class="flex items-center gap-1.5 text-slate-700 font-bold border-l border-slate-200 pl-2.5">
+                    <span class="text-bjt-red">&#8962;</span>
+                    LB: ${asset.buildingArea} m²
+                  </div>
+                </div>
+
+                <!-- Kotak Harga Limit Lelang -->
+                <div class="p-3.5 rounded-2xl bg-bjt-soft border border-red-200/70">
+                  <span class="block text-[10px] font-extrabold uppercase tracking-wider text-bjt-red">HARGA LIMIT LELANG</span>
+                  <span class="block ${isCallPrice ? 'text-base sm:text-lg' : 'text-xl sm:text-2xl'} font-extrabold text-bjt-red mt-0.5 tracking-tight">
+                    ${priceDisplay}
+                  </span>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="grid grid-cols-12 gap-2 pt-0.5">
+                  <button type="button" onclick="openDetailModal('${asset.id}')" class="col-span-8 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-bjt-red text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                    <span>Lihat Detail &amp; Foto</span>
+                    <span>&rarr;</span>
+                  </button>
+                  <a href="https://wa.me/628123354332?text=${encodeURIComponent('Halo Petugas Bank Jatim Cabang Caruban, saya tertarik dengan aset lelang ' + asset.id + ' (' + asset.title + ').')}" target="_blank" rel="noopener noreferrer" class="col-span-4 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-extrabold transition flex items-center justify-center">
+                    Chat WA
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openDetailModal(assetId) {
+      const asset = auctionAssets.find(a => a.id === assetId);
+      if (!asset) return;
+
+      activeModalAsset = asset;
+      activePhotoIndex = 0;
+
+      document.getElementById("modalCode").textContent = asset.id;
+      document.getElementById("modalCertBadge").textContent = asset.certificate;
+      document.getElementById("modalCategory").textContent = asset.category;
+      document.getElementById("modalTitle").textContent = asset.title;
+      document.getElementById("modalPrice").textContent = formatRupiah(asset.price);
+      document.getElementById("modalLandArea").textContent = `${asset.landArea} m²`;
+      document.getElementById("modalBuildingArea").textContent = `${asset.buildingArea} m²`;
+
+      document.getElementById("modalCertDetail").textContent = asset.certificateDetail;
+      document.getElementById("modalDistrict").textContent = asset.regionLabel;
+      document.getElementById("modalAddress").textContent = asset.address;
+      document.getElementById("modalDesc").textContent = asset.description;
+
+      const waMsg = encodeURIComponent(`Halo Petugas Bank Jatim Caruban, mohon info detail objek lelang ${asset.id} - ${asset.title}.`);
+      document.getElementById("waOskar").href = `https://wa.me/628123354332?text=${waMsg}`;
+      document.getElementById("waPrandika").href = `https://wa.me/6282234377432?text=${waMsg}`;
+      document.getElementById("waGita").href = `https://wa.me/6281333960966?text=${waMsg}`;
+
+      if (asset.price && asset.price > 0) {
+        document.getElementById("simAvailableBox").classList.remove("hidden");
+        document.getElementById("simZeroPriceBox").classList.add("hidden");
+        const deposit = Math.round(asset.price * 0.2);
+        const buyerFee = Math.round(asset.price * 0.02);
+        const totalEst = asset.price + buyerFee;
+        document.getElementById("simDeposit").textContent = formatRupiah(deposit);
+        document.getElementById("simBuyerFee").textContent = formatRupiah(buyerFee);
+        document.getElementById("simTotalEst").textContent = formatRupiah(totalEst);
+      } else {
+        document.getElementById("simAvailableBox").classList.add("hidden");
+        document.getElementById("simZeroPriceBox").classList.remove("hidden");
+      }
+
+      switchModalTab("spec");
+      renderModalGallery();
+
+      const modal = document.getElementById("assetModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("assetModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function renderModalGallery() {
+      if (!activeModalAsset) return;
+      const photos = activeModalAsset.photos;
+      const current = photos[activePhotoIndex];
+      const fallbackUrl = buildCorporateFallback(activeModalAsset.id, activeModalAsset.title, activeModalAsset.address);
+
+      const mainImg = document.getElementById("modalMainImg");
+      delete mainImg.dataset.triedList;
+      delete mainImg.dataset.tryIndex;
+      mainImg.onerror = function() { handleLocalImageError(this, current.url, fallbackUrl); };
+      mainImg.src = current.url;
+
+      document.getElementById("modalPhotoCounter").textContent = `Foto ${activePhotoIndex + 1} / ${photos.length}`;
+      document.getElementById("modalPhotoCaption").textContent = current.caption;
+
+      const thumbContainer = document.getElementById("modalThumbnails");
+      thumbContainer.className = photos.length === 3 ? "grid grid-cols-3 gap-2.5" : "grid grid-cols-4 gap-2.5";
+      thumbContainer.innerHTML = photos.map((p, idx) => {
+        const activeRing = idx === activePhotoIndex ? "ring-2 ring-bjt-red border-bjt-red opacity-100" : "border-slate-200 opacity-70 hover:opacity-100";
+        return `
+          <button type="button" onclick="selectModalPhoto(${idx})" class="relative rounded-xl overflow-hidden aspect-[16/10] border ${activeRing} bg-slate-900 transition">
+            <img
+              src="${p.url}"
+              alt="${p.caption}"
+              onerror="handleLocalImageError(this, '${p.url}', '${fallbackUrl}')"
+              class="w-full h-full object-cover"
+            />
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("lightboxImg").src = mainImg.src;
+      document.getElementById("lightboxCaption").textContent = `${activeModalAsset.id} • ${current.caption} (${activePhotoIndex + 1}/${photos.length})`;
+    }
+
+    function selectModalPhoto(idx) {
+      activePhotoIndex = idx;
+      renderModalGallery();
+    }
+
+    function changeModalPhoto(step) {
+      if (!activeModalAsset) return;
+      const total = activeModalAsset.photos.length;
+      activePhotoIndex = (activePhotoIndex + step + total) % total;
+      renderModalGallery();
+    }
+
+    function switchModalTab(tab) {
+      const isSpec = tab === "spec";
+      document.getElementById("tabContentSpec").classList.toggle("hidden", !isSpec);
+      document.getElementById("tabContentSim").classList.toggle("hidden", isSpec);
+
+      document.getElementById("tabBtnSpec").className = isSpec
+        ? "pb-3 text-sm font-extrabold text-bjt-red border-b-2 border-bjt-red transition"
+        : "pb-3 text-sm font-bold text-slate-500 hover:text-slate-800 border-b-2 border-transparent transition";
+
+      document.getElementById("tabBtnSim").className = !isSpec
+        ? "pb-3 text-sm font-extrabold text-bjt-red border-b-2 border-bjt-red transition"
+        : "pb-3 text-sm font-bold text-slate-500 hover:text-slate-800 border-b-2 border-transparent transition";
+    }
+
+    function openLightbox() {
+      const lb = document.getElementById("lightboxModal");
+      document.getElementById("lightboxImg").src = document.getElementById("modalMainImg").src;
+      if (activeModalAsset) {
+        const cur = activeModalAsset.photos[activePhotoIndex];
+        document.getElementById("lightboxCaption").textContent = `${activeModalAsset.id} • ${cur.caption} (${activePhotoIndex + 1}/${activeModalAsset.photos.length})`;
+      }
+      lb.classList.remove("hidden");
+      lb.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById("lightboxModal");
+      lb.classList.add("hidden");
+      lb.classList.remove("flex");
+    }
+
+    // Tutup modal atau navigasi galeri dengan tombol keyboard
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!document.getElementById("lightboxModal").classList.contains("hidden")) {
+          closeLightbox();
+        } else if (!document.getElementById("assetModal").classList.contains("hidden")) {
+          closeDetailModal();
+        }
+      } else if (!document.getElementById("assetModal").classList.contains("hidden")) {
+        if (e.key === "ArrowRight") changeModalPhoto(1);
+        if (e.key === "ArrowLeft") changeModalPhoto(-1);
+      }
+    });
+
+    // Tutup modal saat klik area gelap di luar kartu
+    document.getElementById("assetModal").addEventListener("click", (e) => {
+      if (e.target.id === "assetModal") closeDetailModal();
+    });
+    document.getElementById("lightboxModal").addEventListener("click", (e) => {
+      if (e.target.id === "lightboxModal") closeLightbox();
+    });
+
+    // Inisialisasi halaman
+    updateHeroStats();
+    renderCatalog();
+  </script>
+</body>
+</html>
