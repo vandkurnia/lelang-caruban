@@ -479,9 +479,18 @@
                 <span class="text-xs font-semibold text-slate-500">Wilayah Kecamatan / Kota</span>
                 <p id="modalDistrict" class="font-bold text-slate-900 mt-1">Wonoasri, Kab. Madiun</p>
               </div>
-              <div class="sm:col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                <span class="text-xs font-semibold text-slate-500">Alamat Lengkap Objek Lelang</span>
-                <p id="modalAddress" class="font-bold text-slate-900 mt-1">-</p>
+              <div class="sm:col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+                <div>
+                  <span class="text-xs font-semibold text-slate-500">Alamat Lengkap Objek Lelang</span>
+                  <p id="modalAddress" class="font-bold text-slate-900 mt-1">-</p>
+                </div>
+                <a id="modalMapsBtn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-sm transition shrink-0">
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>Buka Lokasi (Google Maps)</span>
+                </a>
               </div>
               <div class="sm:col-span-2 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
                 <span class="text-xs font-semibold text-slate-500">Deskripsi &amp; Keunggulan Objek</span>
@@ -517,8 +526,15 @@
       </div>
 
       <!-- Footer Modal -->
-      <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3">
-        <button type="button" onclick="closeDetailModal()" class="px-6 py-2.5 rounded-xl bg-bjt-red hover:bg-bjt-crimson text-white text-sm font-bold shadow transition">
+      <div class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <a id="modalFooterMapsBtn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-blue-50 border border-blue-200 text-blue-700 text-sm font-bold shadow-sm transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>Lihat Lokasi di Google Maps</span>
+        </a>
+        <button type="button" onclick="closeDetailModal()" class="px-6 py-2.5 rounded-xl bg-bjt-red hover:bg-bjt-crimson text-white text-sm font-bold shadow transition ml-auto">
           Tutup Detail
         </button>
       </div>
@@ -652,6 +668,7 @@
         district: "Wonoasri",
         regionLabel: "Wonoasri, Kab. Madiun",
         address: "Jl. Raya Madiun-Nganjuk, Desa Klitik, Kecamatan Wonoasri, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/Nx6GzJBtZ5eAh1R47?g_st=aw",
         landArea: 409,
         buildingArea: 135,
         price: 799000000,
@@ -673,6 +690,7 @@
         district: "Kartoharjo",
         regionLabel: "Kartoharjo, Kota Madiun",
         address: "Kel. Pilangbango, Kec. Kartoharjo, Kota Madiun",
+        mapsUrl: "https://goo.gl/maps/txAtYjbLcXcsrNo26?g_st=aw",
         landArea: 96,
         buildingArea: 130,
         price: 349000000,
@@ -694,6 +712,7 @@
         district: "Banjarsari",
         regionLabel: "Banjarsari, Kota Surakarta",
         address: "Jl. Samudra Pasai 7 RT 01 RW 05 No. 41, Kel. Kadipiro, Kec. Banjarsari, Kota Surakarta",
+        mapsUrl: "https://goo.gl/maps/os94szsamSMPWFs8A?g_st=aw",
         landArea: 766,
         buildingArea: 799,
         price: 4990000000,
@@ -715,6 +734,7 @@
         district: "Babadan",
         regionLabel: "Babadan, Kab. Ponorogo",
         address: "Ds. Sukosari, Kec. Babadan, Kab. Ponorogo",
+        mapsUrl: "https://goo.gl/maps/3hKQvRkZi8yMo4F79?g_st=aw",
         landArea: 495,
         buildingArea: 594,
         price: 1299000000,
@@ -736,6 +756,7 @@
         district: "Saradan",
         regionLabel: "Saradan, Kab. Madiun",
         address: "Jl. Lingkungan, Ds. Sidorejo, Kec. Saradan, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/4kDTrdAZ4He5x3bv9?g_st=aw",
         landArea: 473,
         buildingArea: 205,
         price: 187000000,
@@ -756,6 +777,7 @@
         district: "Saradan",
         regionLabel: "Saradan, Kab. Madiun",
         address: "Jl. Lingkungan, Ds. Sidorejo, Kec. Saradan, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/XSDjFS96rCkdmCet6?g_st=aw",
         landArea: 285,
         buildingArea: 138,
         price: 99900000,
@@ -776,6 +798,7 @@
         district: "Wonoasri",
         regionLabel: "Wonoasri, Kab. Madiun",
         address: "Desa Buduran, Kec. Wonoasri, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/8phKYUNXTftcs5sa9?g_st=aw",
         landArea: 2003,
         buildingArea: 276,
         price: 1299000000,
@@ -796,6 +819,7 @@
         district: "Balerejo",
         regionLabel: "Balerejo, Kab. Madiun",
         address: "Desa Kebonagung, Kecamatan Balerejo, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/jdjDTmgHSuD4ShV59?g_st=aw",
         landArea: 814,
         buildingArea: 315,
         price: 589000000,
@@ -816,6 +840,7 @@
         district: "Saradan",
         regionLabel: "Saradan, Kab. Madiun",
         address: "Jl. Lingkungan, Ds. Sidorejo, Kec. Saradan, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/tPBCrVyNtEtv97H58?g_st=aw",
         landArea: 187,
         buildingArea: 126,
         price: 108000000,
@@ -836,6 +861,7 @@
         district: "Mejayan",
         regionLabel: "Mejayan, Kab. Madiun",
         address: "Ds. Ngampel, Kec. Mejayan, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/MFXfbBi9YsYWRnJf6?g_st=aw",
         landArea: 140,
         buildingArea: 100,
         price: 239000000,
@@ -856,6 +882,7 @@
         district: "Gemarang",
         regionLabel: "Gemarang, Kab. Madiun",
         address: "Ds. Batok, Kec. Gemarang, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/zbQ6kVGg3Lxy42Nq5?g_st=aw",
         landArea: 55,
         buildingArea: 40,
         price: 49000000,
@@ -876,6 +903,7 @@
         district: "Gemarang",
         regionLabel: "Gemarang, Kab. Madiun",
         address: "Ds. Batok, Kec. Gemarang, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/XuH9Lnei4NRM8GZE7?g_st=aw",
         landArea: 974,
         buildingArea: 500,
         price: 306000000,
@@ -896,6 +924,7 @@
         district: "Gemarang",
         regionLabel: "Gemarang, Kab. Madiun",
         address: "Ds. Batok, Kec. Gemarang, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/q5BKUJ2r4qRnr9fj9?g_st=aw",
         landArea: 1762,
         buildingArea: 0,
         price: 89000000,
@@ -916,6 +945,7 @@
         district: "Gemarang",
         regionLabel: "Gemarang, Kab. Madiun",
         address: "Ds. Batok, Kec. Gemarang, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/5vCWUX92yJqKd6rs7?g_st=aw",
         landArea: 6090,
         buildingArea: 0,
         price: 119000000,
@@ -936,6 +966,7 @@
         district: "Madiun",
         regionLabel: "Kec. Madiun, Kab. Madiun",
         address: "Desa Dimong, Kecamatan Madiun, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/APMXtbEzPeGvPAGf8?g_st=aw",
         landArea: 450,
         buildingArea: 172,
         price: 599000000,
@@ -956,6 +987,7 @@
         district: "Balerejo",
         regionLabel: "Balerejo, Kab. Madiun",
         address: "Desa Balerejo, Kecamatan Balerejo, Kab. Madiun, Prov. Jawa Timur",
+        mapsUrl: "https://goo.gl/maps/QLF4Awf53c8rgCVu8?g_st=aw",
         landArea: 575,
         buildingArea: 415,
         price: 799000000,
@@ -976,6 +1008,7 @@
         district: "Mejayan",
         regionLabel: "Mejayan, Kab. Madiun",
         address: "Kelurahan Bangunsari, Kecamatan Mejayan, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/brwvYYyzx3CCH7yL9?g_st=aw",
         landArea: 496,
         buildingArea: 350,
         price: 1646200000,
@@ -996,6 +1029,7 @@
         district: "Wonoasri",
         regionLabel: "Wonoasri, Kab. Madiun",
         address: "Desa Klitik, Kecamatan Wonoasri, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/5PW1btWzGmTUth1e9?g_st=aw",
         landArea: 254,
         buildingArea: 0,
         price: 149000000,
@@ -1017,6 +1051,7 @@
         district: "Wonoasri",
         regionLabel: "Wonoasri, Kab. Madiun",
         address: "Desa Klitik, Kecamatan Wonoasri, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/v3CyNTEko4aUgvVK8?g_st=aw",
         landArea: 3033,
         buildingArea: 0,
         price: 379000000,
@@ -1037,6 +1072,7 @@
         district: "Wonoasri",
         regionLabel: "Wonoasri, Kab. Madiun",
         address: "Desa Buduran, Kecamatan Wonoasri, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/WxHmrqEMSU83bayX9?g_st=aw",
         landArea: 88,
         buildingArea: 40,
         price: 89000000,
@@ -1057,6 +1093,7 @@
         district: "Wonoasri",
         regionLabel: "Wonoasri, Kab. Madiun",
         address: "Desa Buduran, Kecamatan Wonoasri, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/KRDEeocfwAjXttdq7?g_st=aw",
         landArea: 2575,
         buildingArea: 0,
         price: 349000000,
@@ -1078,6 +1115,7 @@
         district: "Balerejo",
         regionLabel: "Balerejo, Kab. Madiun",
         address: "Desa Kedungrejo, Kec. Balerejo, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/BcDbzQMWFh3Ffkpm9?g_st=aw",
         landArea: 1125,
         buildingArea: 600,
         price: 1119000000,
@@ -1103,6 +1141,7 @@
         district: "Balerejo",
         regionLabel: "Balerejo, Kab. Madiun",
         address: "Jl. Raya Madiun-Nganjuk, Desa Jerukgulung, Kecamatan Balerejo, Kab. Madiun",
+        mapsUrl: "https://goo.gl/maps/iZBdNgxtMqLyuumw6?g_st=aw",
         landArea: 131,
         buildingArea: 0,
         price: 89000000,
@@ -1308,6 +1347,11 @@
       document.getElementById("modalDistrict").textContent = asset.regionLabel;
       document.getElementById("modalAddress").textContent = asset.address;
       document.getElementById("modalDesc").textContent = asset.description;
+
+      // Tautan Google Maps: gunakan mapsUrl spesifik jika tersedia, atau otomatis cari alamat lengkap aset
+      const mapsDestination = asset.mapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(asset.address)}`;
+      document.getElementById("modalMapsBtn").href = mapsDestination;
+      document.getElementById("modalFooterMapsBtn").href = mapsDestination;
 
       const waMsg = encodeURIComponent(`Halo Petugas Bank Jatim Caruban, mohon info detail objek lelang ${asset.id} - ${asset.title}.`);
       document.getElementById("waOskar").href = `https://wa.me/628123354332?text=${waMsg}`;
